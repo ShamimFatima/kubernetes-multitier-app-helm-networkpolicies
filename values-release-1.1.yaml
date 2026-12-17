@@ -1,0 +1,6 @@
+api:
+  image:
+    tag: "1.0"
+  greeting: "Hello from release 1.1"
+  redis:
+    host: redis
