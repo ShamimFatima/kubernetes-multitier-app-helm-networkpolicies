@@ -1,0 +1,5 @@
+*.kubeconfig
+redis.env
+env.sh
+ci.kubeconfig
+*.log
