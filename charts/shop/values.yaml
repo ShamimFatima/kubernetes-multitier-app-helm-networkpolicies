@@ -1,0 +1,42 @@
+api:
+  replicas: 2
+  image:
+    repository: shop-api
+    tag: "1.0"
+    pullPolicy: IfNotPresent
+  port: 8080
+  greeting: "Hello from the shop API"
+  redis:
+    host: redis
+    port: 6379
+    secretName: redis-auth
+    secretKey: password
+  resources:
+    requests:
+      cpu: 50m
+      memory: 96Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+  hpa:
+    enabled: false
+    minReplicas: 2
+    maxReplicas: 4
+    cpuUtilization: 50
+
+frontend:
+  replicas: 2
+  image: nginx:1.27-alpine
+  title: "Shop"
+  resources:
+    requests:
+      cpu: 20m
+      memory: 16Mi
+    limits:
+      cpu: 200m
+      memory: 64Mi
+
+ingress:
+  enabled: true
+  className: nginx
+  host: shop.local
